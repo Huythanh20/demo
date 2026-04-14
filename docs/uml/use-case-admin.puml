@@ -1,0 +1,24 @@
+@startuml
+title Use Case - Quan tri vien
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Quan tri vien" as Admin
+
+rectangle "Tutor Marketplace Platform" {
+  usecase "Duyet / tu choi danh gia" as AC1
+  usecase "Quan ly vai tro nguoi dung" as AC2
+  usecase "Theo doi don hang va thanh toan" as AC3
+  usecase "Quan ly rate limit va audit" as AC4
+  usecase "Kich hoat / khoa tai khoan" as AC5
+}
+
+Admin --> AC1
+Admin --> AC2
+Admin --> AC3
+Admin --> AC4
+Admin --> AC5
+
+AC1 .> AC3 : <<include>>
+AC5 .> AC2 : <<extend>>
+@enduml

@@ -1,0 +1,8 @@
+<catalog>
+  <course>
+    <id>course-demo-001</id>
+    <title>Toan lop 10 co ban</title>
+    <tutor>Nguyen An</tutor>
+    <price>450000</price>
+  </course>
+</catalog>

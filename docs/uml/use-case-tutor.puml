@@ -1,0 +1,24 @@
+@startuml
+title Use Case - Gia su
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Gia su" as Tutor
+
+rectangle "Tutor Marketplace Platform" {
+  usecase "Quan ly ho so gia su" as TC1
+  usecase "Tao / cap nhat khoa hoc" as TC2
+  usecase "Quan ly lich hoc" as TC3
+  usecase "Xem hoc vien da dat" as TC4
+  usecase "Xem doanh thu khoa hoc" as TC5
+}
+
+Tutor --> TC1
+Tutor --> TC2
+Tutor --> TC3
+Tutor --> TC4
+Tutor --> TC5
+
+TC2 .> TC1 : <<include>>
+TC3 .> TC2 : <<extend>>
+@enduml

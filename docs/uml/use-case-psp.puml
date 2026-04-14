@@ -1,0 +1,20 @@
+@startuml
+title Use Case - Cong thanh toan
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Cong thanh toan" as PSP
+
+rectangle "Tutor Marketplace Platform" {
+  usecase "Tao giao dich thanh toan" as P1
+  usecase "Gui webhook thanh toan" as P2
+  usecase "Cap nhat trang thai thanh toan" as P3
+}
+
+PSP --> P1
+PSP --> P2
+PSP --> P3
+
+P2 .> P1 : <<include>>
+P3 .> P2 : <<include>>
+@enduml

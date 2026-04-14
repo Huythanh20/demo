@@ -1,0 +1,22 @@
+@startuml
+title Use Case - Bien tap vien
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Bien tap vien" as Editor
+
+rectangle "Tutor Marketplace Platform" {
+  usecase "Tao editorial" as EC1
+  usecase "Dang bai noi dung" as EC2
+  usecase "Quan ly chu de / tag" as EC3
+  usecase "Xem thong ke noi dung" as EC4
+}
+
+Editor --> EC1
+Editor --> EC2
+Editor --> EC3
+Editor --> EC4
+
+EC2 .> EC1 : <<include>>
+EC4 .> EC2 : <<extend>>
+@enduml

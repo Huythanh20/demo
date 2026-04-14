@@ -1,0 +1,75 @@
+@startuml
+title 2.4.4 - Use Case Diagram He thong Tutor Marketplace
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Hoc vien" as Student
+actor "Gia su" as Tutor
+actor "Bien tap vien" as Editor
+actor "Quan tri vien" as Admin
+actor "He thong doi tac" as Partner
+actor "Cong thanh toan" as PSP
+
+rectangle "Tutor Marketplace Platform" {
+  usecase "Dang ky / Dang nhap" as UC1
+  usecase "Quan ly thong tin ca nhan" as UC2
+  usecase "Tim kiem khoa hoc" as UC3
+  usecase "Xem chi tiet khoa hoc" as UC4
+  usecase "Them vao gio hang" as UC5
+  usecase "Dat don hang" as UC6
+  usecase "Thanh toan" as UC7
+  usecase "Xem trang thai don hang" as UC8
+  usecase "Quan ly wishlist" as UC9
+  usecase "Viet danh gia" as UC10
+  usecase "Xem lich hoc / meeting link" as UC11
+
+  usecase "Quan ly ho so gia su" as TC1
+  usecase "Tao / cap nhat khoa hoc" as TC2
+  usecase "Quan ly lich hoc" as TC3
+  usecase "Xem hoc vien da dat" as TC4
+
+  usecase "Tao editorial" as EC1
+  usecase "Dang bai noi dung" as EC2
+
+  usecase "Duyet / tu choi danh gia" as AC1
+  usecase "Quan ly vai tro nguoi dung" as AC2
+  usecase "Theo doi don hang va thanh toan" as AC3
+  usecase "Quan ly rate limit va audit" as AC4
+
+  usecase "Lay catalog XML" as PC1
+  usecase "Gui webhook thanh toan" as PC2
+}
+
+Student --> UC1
+Student --> UC2
+Student --> UC3
+Student --> UC4
+Student --> UC5
+Student --> UC6
+Student --> UC7
+Student --> UC8
+Student --> UC9
+Student --> UC10
+Student --> UC11
+
+Tutor --> TC1
+Tutor --> TC2
+Tutor --> TC3
+Tutor --> TC4
+
+Editor --> EC1
+Editor --> EC2
+
+Admin --> AC1
+Admin --> AC2
+Admin --> AC3
+Admin --> AC4
+
+Partner --> PC1
+PSP --> PC2
+
+UC6 .> UC7 : <<include>>
+UC7 .> PC2 : <<include>>
+UC4 .> UC5 : <<extend>>
+UC11 .> UC8 : <<include>>
+@enduml

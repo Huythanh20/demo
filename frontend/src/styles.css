@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #08111f;
+  --bg-soft: rgba(255, 255, 255, 0.06);
+  --panel: rgba(10, 18, 32, 0.8);
+  --panel-2: rgba(255, 255, 255, 0.05);
+  --text: #f4f7fb;
+  --muted: #a9b5c9;
+  --accent: #7dd3fc;
+  --accent-2: #f97316;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 24px 90px rgba(0, 0, 0, 0.28);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(125, 211, 252, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(249, 115, 22, 0.14), transparent 24%),
+    linear-gradient(180deg, #050a14 0%, #0b1323 52%, #09101d 100%);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.app-bg { min-height: 100vh; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: rgba(6, 10, 18, 0.78);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; gap: 0.9rem; align-items: center; }
+.brand strong { display: block; font-family: 'IBM Plex Serif', serif; font-size: 1.05rem; }
+.brand small { color: var(--muted); display: block; }
+.brand-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.9rem;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #09101d;
+}
+.nav { display: flex; gap: 0.9rem; flex-wrap: wrap; color: var(--muted); }
+.nav a:hover, .nav a:focus-visible { color: var(--text); }
+.auth-pill {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.auth-pill button, .button, .tab {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+}
+.auth-pill button, .button--primary {
+  background: linear-gradient(135deg, var(--accent), #c4b5fd);
+  color: #07111d;
+  font-weight: 700;
+}
+.button--ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.page-shell { padding: 1.5rem; }
+.hero-grid, .profile-grid { display: grid; gap: 1.2rem; grid-template-columns: 1.4fr 1fr; }
+.hero-panel, .page-card, .detail-panel, .wishlist-card, .stat-card, .course-card, .notice, .auth-form {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(14, 22, 38, 0.88), rgba(8, 13, 24, 0.88));
+  box-shadow: var(--shadow);
+}
+.hero-panel, .page-card, .detail-panel, .auth-form { border-radius: 28px; padding: 1.3rem; }
+.hero-panel--primary { background: linear-gradient(180deg, rgba(19, 34, 58, 0.92), rgba(8, 13, 24, 0.94)); }
+.hero-panel--accent { background: linear-gradient(180deg, rgba(25, 19, 42, 0.92), rgba(8, 13, 24, 0.94)); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); font-size: 0.76rem; }
+.hero-panel h1, .page-card h1 { font-family: 'IBM Plex Serif', serif; font-size: clamp(2rem, 3vw, 3.5rem); line-height: 1.05; margin: 0.35rem 0 0.8rem; }
+.hero-copy, .page-card p, .course-card p, .wishlist-card p, .detail-panel span, .review-card p { color: var(--muted); }
+.hero-actions, .demo-row, .stats-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.stats-row { margin-top: 1.2rem; }
+.stat-card { border-radius: 18px; padding: 0.9rem 1rem; min-width: 11rem; }
+.stat-card strong { display: block; font-size: 1.1rem; }
+.course-stack, .grid-courses { display: grid; gap: 0.9rem; }
+.grid-courses { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.course-card, .wishlist-card { border-radius: 22px; padding: 1rem; }
+.course-card__head, .course-card__footer, .section-head, .review-card__top, .summary-row, .line-item { display: flex; justify-content: space-between; gap: 0.7rem; align-items: center; }
+.course-card__head { color: var(--accent); font-size: 0.85rem; }
+.course-card h3 { margin: 0.4rem 0 0.6rem; font-size: 1.1rem; }
+.page-card { display: grid; gap: 1rem; }
+.search-form, .auth-form { display: grid; gap: 0.8rem; }
+.search-form { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.search-form input { grid-column: span 1; }
+.search-form button { grid-column: span 6; }
+input, select, pre {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  padding: 0.85rem 1rem;
+}
+.section-head h1 { margin: 0; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.detail-panel--secondary { background: linear-gradient(180deg, rgba(12, 18, 32, 0.9), rgba(7, 12, 21, 0.9)); }
+.review-card {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.link-button {
+  background: transparent;
+  color: var(--accent);
+  padding: 0;
+  border: 0;
+  margin-top: 0.5rem;
+}
+.tabs { display: inline-flex; gap: 0.5rem; padding: 0.35rem; border-radius: 999px; background: rgba(255, 255, 255, 0.04); }
+.tab { background: transparent; color: var(--muted); }
+.tab.active { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+.notice {
+  margin-top: 1rem;
+  border-radius: 18px;
+  padding: 1rem;
+}
+.notice--error { border-color: rgba(248, 113, 113, 0.6); }
+.xml-box { white-space: pre-wrap; word-break: break-word; min-height: 12rem; }
+@media (max-width: 960px) {
+  .topbar, .hero-grid, .detail-grid, .profile-grid { grid-template-columns: 1fr; display: grid; }
+  .nav { order: 3; }
+  .search-form { grid-template-columns: 1fr 1fr; }
+  .search-form button { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .page-shell, .topbar { padding: 1rem; }
+  .search-form { grid-template-columns: 1fr; }
+  .search-form button { grid-column: span 1; }
+}

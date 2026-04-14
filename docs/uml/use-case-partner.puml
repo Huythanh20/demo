@@ -1,0 +1,20 @@
+@startuml
+title Use Case - He thong doi tac
+left to right direction
+skinparam packageStyle rectangle
+
+actor "He thong doi tac" as Partner
+
+rectangle "Tutor Marketplace Platform" {
+  usecase "Lay catalog XML" as PC1
+  usecase "Dong bo khoa hoc" as PC2
+  usecase "Doc thong tin gia su" as PC3
+}
+
+Partner --> PC1
+Partner --> PC2
+Partner --> PC3
+
+PC2 .> PC1 : <<include>>
+PC3 .> PC1 : <<include>>
+@enduml

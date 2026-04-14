@@ -1,0 +1,139 @@
+@startuml
+top to bottom direction
+skinparam classAttributeIconSize 0
+title 2.4.1 - Class Diagram He thong Tutor Marketplace
+
+note as N0
+Chu thich:
+- Day la so do lop muc domain
+- Thuoc tinh duoc rut gon de phuc vu bao cao
+end note
+
+class User {
+  +id: UUID
+  +email: string
+  +full_name: string
+  +role: string
+  +account_type: string
+  +is_active: bool
+}
+
+class Tutor {
+  +id: UUID
+  +user_id: UUID
+  +headline: string
+  +hourly_rate: float
+  +rating_avg: float
+  +verification_status: string
+}
+
+class Course {
+  +id: UUID
+  +tutor_id: UUID
+  +title: string
+  +subject: string
+  +grade_level: string
+  +price: float
+  +is_published: bool
+}
+
+class SessionSlot {
+  +id: UUID
+  +course_id: UUID
+  +starts_at: datetime
+  +duration_minutes: int
+  +meeting_url: string
+  +status: string
+}
+
+class CartItem {
+  +id: UUID
+  +user_id: UUID
+  +course_id: UUID
+  +quantity: int
+  +unit_price: float
+}
+
+class Order {
+  +id: UUID
+  +user_id: UUID
+  +status: string
+  +subtotal: float
+  +discount: float
+  +total: float
+  +currency: string
+}
+
+class OrderItem {
+  +id: UUID
+  +order_id: UUID
+  +course_id: UUID
+  +quantity: int
+  +unit_price: float
+}
+
+class Payment {
+  +id: UUID
+  +order_id: UUID
+  +provider: string
+  +provider_ref: string
+  +amount: float
+  +status: string
+  +idempotency_key: string
+}
+
+class Review {
+  +id: UUID
+  +user_id: UUID
+  +course_id: UUID
+  +tutor_id: UUID
+  +rating: int
+  +status: string
+}
+
+class Wishlist {
+  +id: UUID
+  +user_id: UUID
+  +course_id: UUID
+  +tutor_id: UUID
+}
+
+class Editorial {
+  +id: UUID
+  +author_id: UUID
+  +title: string
+  +slug: string
+  +status: string
+}
+
+class RefreshToken {
+  +id: UUID
+  +user_id: UUID
+  +jti: string
+  +expires_at: datetime
+  +revoked_at: datetime
+}
+
+User "1" --> "0..1" Tutor : so huu ho so gia su
+Tutor "1" --> "0..*" Course : tao khoa hoc
+Course "1" --> "0..*" SessionSlot : co lich hoc
+
+User "1" --> "0..*" CartItem : so huu muc gio hang
+Course "1" --> "0..*" CartItem : duoc them vao
+
+User "1" --> "0..*" Order : tao don hang
+Order "1" --> "1..*" OrderItem : gom chi tiet
+Course "1" --> "0..*" OrderItem : duoc mua qua
+Order "1" --> "0..*" Payment : thanh toan boi
+
+User "1" --> "0..*" Review : viet danh gia
+Course "1" --> "0..*" Review : nhan danh gia
+
+User "1" --> "0..*" Wishlist : luu yeu thich
+Course "1" --> "0..*" Wishlist : duoc danh dau
+
+User "1" --> "0..*" Editorial : tac gia bai viet
+User "1" --> "0..*" RefreshToken : so huu token lam moi
+
+N0 .. User
+@enduml

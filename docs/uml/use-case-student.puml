@@ -1,0 +1,37 @@
+@startuml
+title Use Case - Hoc vien
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Hoc vien" as Student
+
+rectangle "Tutor Marketplace Platform" {
+  usecase "Dang ky / Dang nhap" as UC1
+  usecase "Quan ly thong tin ca nhan" as UC2
+  usecase "Tim kiem khoa hoc" as UC3
+  usecase "Xem chi tiet khoa hoc" as UC4
+  usecase "Them vao gio hang" as UC5
+  usecase "Dat don hang" as UC6
+  usecase "Thanh toan" as UC7
+  usecase "Xem trang thai don hang" as UC8
+  usecase "Quan ly wishlist" as UC9
+  usecase "Viet danh gia" as UC10
+  usecase "Xem lich hoc / meeting link" as UC11
+}
+
+Student --> UC1
+Student --> UC2
+Student --> UC3
+Student --> UC4
+Student --> UC5
+Student --> UC6
+Student --> UC7
+Student --> UC8
+Student --> UC9
+Student --> UC10
+Student --> UC11
+
+UC4 .> UC5 : <<extend>>
+UC7 .> UC6 : <<include>>
+UC11 .> UC8 : <<include>>
+@enduml

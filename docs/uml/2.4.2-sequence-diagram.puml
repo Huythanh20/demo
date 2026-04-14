@@ -1,0 +1,55 @@
+@startuml
+autonumber
+title 2.4.2 - Sequence Diagram Luong Dat Khoa Hoc va Thanh Toan
+
+note over Student,PSP
+Chu thich:
+- Luong chinh tu tim khoa hoc den thanh toan thanh cong
+- Su dung webhook de cap nhat ket qua thanh toan
+end note
+
+actor Student
+boundary WebAppUI
+control CatalogController
+control CartController
+control OrderController
+control PaymentController
+entity Course
+entity CartItem
+entity Order
+entity Payment
+participant "Payment Provider" as PSP
+
+Student -> WebAppUI: Tim khoa hoc + chon khoa hoc
+WebAppUI -> CatalogController: listCourses(filters)
+CatalogController -> Course: query published courses
+Course --> CatalogController: danh sach khoa hoc
+CatalogController --> WebAppUI: courses
+
+Student -> WebAppUI: Them vao gio
+WebAppUI -> CartController: upsertCartItem(courseId, qty)
+CartController -> Course: get course by id
+Course --> CartController: course(price)
+CartController -> CartItem: save/update cart item
+CartItem --> CartController: cart item
+CartController --> WebAppUI: cart updated
+
+Student -> WebAppUI: Dat hang
+WebAppUI -> OrderController: createOrder(items)
+OrderController -> Order: create pending order
+Order --> OrderController: order(id,total)
+OrderController --> WebAppUI: order created
+
+Student -> WebAppUI: Thanh toan
+WebAppUI -> PaymentController: createPaymentIntent(orderId,idempotencyKey)
+PaymentController -> Payment: create pending payment
+Payment --> PaymentController: provider_ref
+PaymentController --> WebAppUI: payment intent
+
+WebAppUI -> PSP: Redirect/confirm payment
+PSP -> PaymentController: webhook(status,succeeded)
+PaymentController -> Payment: update payment status
+PaymentController -> Order: set order paid
+PaymentController --> WebAppUI: payment success
+WebAppUI --> Student: Hien thi ket qua thanh toan
+@enduml

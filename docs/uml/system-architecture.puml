@@ -1,0 +1,101 @@
+@startuml
+title Kien Truc He Thong - Tutor Marketplace
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Hoc vien" as Student
+actor "Gia su" as Tutor
+actor "Bien tap vien" as Editor
+actor "Quan tri vien" as Admin
+actor "He thong doi tac" as Partner
+actor "Cong thanh toan" as PSP
+
+rectangle "Frontend Web (React + Vite)" as Frontend {
+  component "UI hoc vien" as UIStudent
+  component "UI gia su" as UITutor
+  component "UI admin" as UIAdmin
+}
+
+rectangle "Backend FastAPI" as Backend {
+  package "API Layer" {
+    component "Auth API" as AuthAPI
+    component "Catalog API" as CatalogAPI
+    component "Cart API" as CartAPI
+    component "Order API" as OrderAPI
+    component "Payment API" as PaymentAPI
+    component "Review API" as ReviewAPI
+    component "Editorial API" as EditorialAPI
+    component "Delivery API" as DeliveryAPI
+    component "Embed/XML API" as XmlAPI
+  }
+
+  package "Application Services" {
+    component "Auth Service" as AuthService
+    component "Catalog Service" as CatalogService
+    component "Commerce Service" as CommerceService
+    component "Trust Service" as TrustService
+    component "Content Service" as ContentService
+    component "Delivery Service" as DeliveryService
+  }
+
+  package "Domain & Data" {
+    component "SQLAlchemy Models" as Models
+    database "PostgreSQL" as Postgres
+    component "Redis" as Redis
+  }
+}
+
+rectangle "Ngoai he thong" as External {
+  component "S3 / MinIO" as ObjectStorage
+  component "CDN" as CDN
+}
+
+Student --> Frontend
+Tutor --> Frontend
+Editor --> Frontend
+Admin --> Frontend
+Partner --> XmlAPI
+PSP --> PaymentAPI
+
+Frontend --> AuthAPI
+Frontend --> CatalogAPI
+Frontend --> CartAPI
+Frontend --> OrderAPI
+Frontend --> PaymentAPI
+Frontend --> ReviewAPI
+Frontend --> EditorialAPI
+Frontend --> DeliveryAPI
+Frontend --> XmlAPI
+
+AuthAPI --> AuthService
+CatalogAPI --> CatalogService
+CartAPI --> CommerceService
+OrderAPI --> CommerceService
+PaymentAPI --> CommerceService
+ReviewAPI --> TrustService
+EditorialAPI --> ContentService
+DeliveryAPI --> DeliveryService
+XmlAPI --> CatalogService
+
+AuthService --> Models
+CatalogService --> Models
+CommerceService --> Models
+TrustService --> Models
+ContentService --> Models
+DeliveryService --> Models
+
+Models --> Postgres
+CommerceService --> Redis
+DeliveryService --> ObjectStorage
+DeliveryService --> CDN
+
+note bottom of Backend
+Kien truc hien tai la modular monolith:
+- API tach rieng theo nghiep vu
+- Service xu ly logic
+- Model/DB la lop du lieu
+- Co the tach microservices sau nay
+end note
+@enduml

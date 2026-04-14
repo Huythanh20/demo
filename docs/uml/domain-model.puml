@@ -1,0 +1,139 @@
+@startuml
+title So Do Mien - Tutor Marketplace
+left to right direction
+skinparam classAttributeIconSize 0
+
+class NguoiDung {
+  +id: UUID
+  +email: string
+  +hoTen: string
+  +vaiTro: string
+  +loaiTaiKhoan: string
+  +kichHoat: bool
+}
+
+class GiaSu {
+  +id: UUID
+  +nguoiDungId: UUID
+  +tieuDe: string
+  +gioiThieu: string
+  +giaTheoGio: float
+  +xepHang: float
+  +xacThuc: string
+}
+
+class KhoaHoc {
+  +id: UUID
+  +giaSuId: UUID
+  +tieuDe: string
+  +monHoc: string
+  +khoiLop: string
+  +gia: float
+  +moTa: string
+  +daXuatBan: bool
+}
+
+class BuoiHoc {
+  +id: UUID
+  +khoaHocId: UUID
+  +batDauLuc: datetime
+  +soPhut: int
+  +nhaCungCapHop: string
+  +urlHop: string
+  +trangThai: string
+}
+
+class MucGioHang {
+  +id: UUID
+  +nguoiDungId: UUID
+  +khoaHocId: UUID
+  +soLuong: int
+  +donGia: float
+}
+
+class DonHang {
+  +id: UUID
+  +nguoiDungId: UUID
+  +trangThai: string
+  +tamTinh: float
+  +giamGia: float
+  +tongTien: float
+  +donViTien: string
+}
+
+class ChiTietDonHang {
+  +id: UUID
+  +donHangId: UUID
+  +khoaHocId: UUID
+  +soLuong: int
+  +donGia: float
+}
+
+class ThanhToan {
+  +id: UUID
+  +donHangId: UUID
+  +nhaCungCap: string
+  +maThamChieu: string
+  +soTien: float
+  +trangThai: string
+  +maIdempotency: string
+}
+
+class DanhGia {
+  +id: UUID
+  +nguoiDungId: UUID
+  +khoaHocId: UUID
+  +giaSuId: UUID
+  +soSao: int
+  +tieuDe: string
+  +noiDung: string
+  +trangThai: string
+}
+
+class YeuThich {
+  +id: UUID
+  +nguoiDungId: UUID
+  +khoaHocId: UUID
+  +giaSuId: UUID
+}
+
+class BaiVietBienTap {
+  +id: UUID
+  +tacGiaId: UUID
+  +tieuDe: string
+  +slug: string
+  +noiDung: string
+  +trangThai: string
+}
+
+class RefreshToken {
+  +id: UUID
+  +nguoiDungId: UUID
+  +jti: string
+  +hetHanLuc: datetime
+  +biThuHoiLuc: datetime
+}
+
+NguoiDung "1" -- "0..1" GiaSu : ho so
+GiaSu "1" -- "0..*" KhoaHoc : tao
+KhoaHoc "1" -- "0..*" BuoiHoc : mo ta lich hoc
+
+NguoiDung "1" -- "0..*" MucGioHang : so huu
+KhoaHoc "1" -- "0..*" MucGioHang : duoc them
+
+NguoiDung "1" -- "0..*" DonHang : dat
+DonHang "1" -- "1..*" ChiTietDonHang : gom
+KhoaHoc "1" -- "0..*" ChiTietDonHang : duoc mua
+DonHang "1" -- "0..*" ThanhToan : thanh toan
+
+NguoiDung "1" -- "0..*" DanhGia : viet
+KhoaHoc "1" -- "0..*" DanhGia : nhan
+GiaSu "1" -- "0..*" DanhGia : duoc danh gia
+
+NguoiDung "1" -- "0..*" YeuThich : luu
+KhoaHoc "1" -- "0..*" YeuThich : duoc yeu thich
+GiaSu "1" -- "0..*" YeuThich : duoc luu
+
+NguoiDung "1" -- "0..*" BaiVietBienTap : viet
+NguoiDung "1" -- "0..*" RefreshToken : so huu
+@enduml

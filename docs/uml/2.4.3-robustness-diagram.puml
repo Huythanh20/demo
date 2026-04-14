@@ -1,0 +1,70 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+title 2.4.3 - Robustness Diagram Use Case Dat Khoa Hoc
+
+note as N1
+Chu thich stereotype:
+- <<boundary>>: lop giao tiep
+- <<control>>: lop dieu phoi nghiep vu
+- <<entity>>: lop du lieu nghiep vu
+end note
+
+class WebAppUI <<boundary>> {
+  +dangNhap()
+  +timKiemKhoaHoc()
+  +themVaoGio()
+  +taoDonHang()
+  +thanhToan()
+}
+
+class AuthController <<control>> {
+  +login()
+  +refreshToken()
+}
+
+class CatalogController <<control>> {
+  +listCourses()
+  +getCourse()
+}
+
+class CartController <<control>> {
+  +upsertCartItem()
+  +listCartItems()
+}
+
+class OrderController <<control>> {
+  +createOrder()
+  +cancelOrder()
+}
+
+class PaymentController <<control>> {
+  +createPaymentIntent()
+  +processWebhook()
+}
+
+class User <<entity>>
+class Course <<entity>>
+class CartItem <<entity>>
+class Order <<entity>>
+class OrderItem <<entity>>
+class Payment <<entity>>
+
+WebAppUI --> AuthController : xac thuc
+WebAppUI --> CatalogController : xem catalog
+WebAppUI --> CartController : cap nhat gio
+WebAppUI --> OrderController : checkout
+WebAppUI --> PaymentController : thanh toan
+
+AuthController --> User
+CatalogController --> Course
+CartController --> CartItem
+CartController --> Course
+OrderController --> Order
+OrderController --> OrderItem
+OrderController --> CartItem
+PaymentController --> Payment
+PaymentController --> Order : cap nhat trang thai
+
+N1 .. WebAppUI
+@enduml
